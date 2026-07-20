@@ -1,0 +1,15 @@
+{
+  "name": "practican2typescript",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "check": "tsc --noEmit",
+    "check:express": "npm --prefix examples/express-ts run check",
+    "check:nest": "npm --prefix examples/nestjs-ts run check",
+    "dev:express": "npm --prefix examples/express-ts run dev",
+    "dev:nest": "npm --prefix examples/nestjs-ts run dev"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
