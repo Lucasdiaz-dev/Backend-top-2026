@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
@@ -13,18 +12,6 @@ export class ProductsService {
   constructor(private readonly productsRepository: ProductsRepository) {}
 
   create(dto: CreateProductDto): ProductResponseDto {
-    if (
-      typeof dto.name !== "string" ||
-      typeof dto.price !== "number" ||
-      typeof dto.stock !== "number"
-    ) {
-      throw new BadRequestException("Invalid body");
-    }
-
-    if (dto.price < 0 || dto.stock < 0) {
-      throw new BadRequestException("Invalid price or stock");
-    }
-
     const product: Product = {
       id: "p-" + Date.now(),
       name: dto.name,
@@ -66,11 +53,9 @@ export class ProductsService {
 
     if (dto.name !== undefined) product.name = dto.name;
     if (dto.price !== undefined) {
-      if (dto.price < 0) throw new BadRequestException("Invalid price");
       product.price = dto.price;
     }
     if (dto.stock !== undefined) {
-      if (dto.stock < 0) throw new BadRequestException("Invalid stock");
       product.stock = dto.stock;
     }
 
