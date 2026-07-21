@@ -1,33 +1,40 @@
 import { Injectable } from "@nestjs/common";
 import { Product } from "./product.types";
+import { PrismaService } from "../prisma/prisma.service";
+import { UpdateProductDto } from "./dto/update-product.dto";
 
 @Injectable()
 export class ProductsRepository {
-  private readonly products: Product[] = [];
+  constructor(private readonly prisma: PrismaService) {}
 
-  create(product: Product) {
-    this.products.push(product);
+  async create(product: Product) {
+    return await this.prisma.product.create({ data: product });
+  }
+
+  async findOne(id: string) {
+    const product = await this.prisma.product.findUnique({ where: { id } });
     return product;
   }
 
-  findOne(id: string) {
-    const product = this.products.find((item) => item.id === id);
-    return product;
+  async findAll(): Promise<Product[]> {
+    return await this.prisma.product.findMany();
   }
 
-  findAll(): Product[] {
-    return this.products;
+  async delete(id: string): Promise<Product | undefined> {
+    const product = await this.prisma.product.findUnique({ where: { id } });
+    if (!product) return undefined;
+
+    return await this.prisma.product.delete({ where: { id } });
   }
 
-  delete(id: string): Product | undefined {
-    const index = this.products.findIndex((item) => item.id === id);
-
-    if(index === -1){
-        return undefined;
-    }
-    
-    const product = this.products.splice(index, 1)[0]!;
-
-    return product;
+  async update(id: string, data: {name?: string, price?: number, stock?: number}): Promise<Product> {
+    return this.prisma.product.update({
+      where: { id },
+      data: {
+        name: data.name,
+        price: data.price,
+        stock: data.stock,
+      },
+    });
   }
 }

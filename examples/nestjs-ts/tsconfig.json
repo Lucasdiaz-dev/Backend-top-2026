@@ -16,7 +16,8 @@
     "noUncheckedIndexedAccess": true,
     "noImplicitReturns": true,
     "esModuleInterop": true,
-    "types": ["node"]
+    "types": ["node"], 
+    "tsBuildInfoFile": "./dist/tsconfig.build.tsbuildinfo"
   },
   "include": ["src/**/*.ts"]
 }
