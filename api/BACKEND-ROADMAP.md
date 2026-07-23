@@ -9,7 +9,7 @@ Checklist para llevar un CRUD de práctica a un backend presentable.
 - [x] **Config** — `@nestjs/config`, validar env al boot (no `as string` a ciegas)
 - **Migrations en CI** — `migrate deploy`, no solo `migrate dev`
 - [x] **Tests** — e2e de endpoints críticos (auth + products CRUD/authz)
-- **Logging** — logger estructurado (request id, user id), no solo `console.log`
+- [x] **Logging** — logger estructurado (request id, user id), no solo `console.log`
 - **Health** — `/health` con check de DB (ya hay health; sumarle Prisma)
 
 ## Muy recomendable
