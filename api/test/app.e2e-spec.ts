@@ -180,9 +180,32 @@ describe("Catalog API (e2e)", () => {
     });
 
     it("GET /products/:id unknown → 404", async () => {
-      await request(app.getHttpServer())
+      const res = await request(app.getHttpServer())
         .get("/products/does-not-exist")
         .expect(404);
+
+      expect(res.body).toMatchObject({
+        statusCode: 404,
+        message: "Product not found",
+        path: "/products/does-not-exist",
+      });
+      expect(res.body.timestamp).toEqual(expect.any(String));
+      expect(res.body).not.toHaveProperty("stack");
+    });
+
+    it("POST /products with invalid body → 400", async () => {
+      const res = await request(app.getHttpServer())
+        .post("/products")
+        .set("Authorization", `Bearer ${adminToken}`)
+        .send({ name: "Bad", price: -1, stock: 1 })
+        .expect(400);
+
+      expect(res.body).toMatchObject({
+        statusCode: 400,
+        path: "/products",
+      });
+      expect(res.body.message).toEqual(expect.any(Array));
+      expect(res.body.timestamp).toEqual(expect.any(String));
     });
 
     it("PATCH /products/:id as ADMIN → 200", async () => {
