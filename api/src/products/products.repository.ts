@@ -7,8 +7,8 @@ import { UpdateProductDto } from "./dto/update-product.dto";
 export class ProductsRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(product: Product) {
-    return await this.prisma.product.create({ data: product });
+  async create(data: {name: string, price: number, stock: number}) {
+    return this.prisma.product.create( { data } );
   }
 
   async findOne(id: string) {

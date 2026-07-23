@@ -9,14 +9,11 @@ export class ProductsService {
   constructor(private readonly productsRepository: ProductsRepository) {}
 
   async create(dto: CreateProductDto): Promise<ProductResponseDto> {
-    const product: Product = {
-      id: "p-" + Date.now(),
+    const created = await this.productsRepository.create({
       name: dto.name,
       price: dto.price,
       stock: dto.stock,
-    };
-
-    const created = await this.productsRepository.create(product);
+    });
 
     return this.toResponse(created);
   }

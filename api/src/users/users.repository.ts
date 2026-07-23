@@ -8,7 +8,6 @@ export class UsersRepository {
   constructor(private readonly prisma: PrismaService) {}
 
   create(data: {
-    id: string;
     email: string;
     passwordHash: string;
     role?: Role;

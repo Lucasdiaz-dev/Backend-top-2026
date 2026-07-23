@@ -17,7 +17,7 @@ Checklist para llevar un CRUD de práctica a un backend presentable.
 - [x] **Swagger/OpenAPI** — contratos para frontend/QA
 - **Paginación / filtros / orden** en listados
 - **DTO ≠ dominio** — y repo sin DTOs HTTP
-- **IDs serios** — `cuid` / `uuid` en vez de `Date.now()`
+- [x] **IDs serios** — `cuid` / `uuid` en vez de `Date.now()`
 - **Soft delete / auditoría** si el dominio lo pide (`deletedAt`, `createdAt`, `updatedAt`)
 - **Rate limiting + helmet/CORS** pensados
 - **Dockerfile + compose** (app + postgres)
@@ -35,7 +35,7 @@ Checklist para llevar un CRUD de práctica a un backend presentable.
 2. ~~Auth + guards en products~~ ✅
 3. ~~Swagger~~ ✅
 4. ~~Tests e2e del CRUD~~ ✅
-5. Timestamps + uuid en el schema
+5. Timestamps + uuid en el schema ✅
 6. Docker compose
 
 Auth + Swagger + tests suelen ser lo que más “presenta” en un portfolio.

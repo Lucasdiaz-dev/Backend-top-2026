@@ -6,6 +6,7 @@ export type User = {
   passwordHash: string;
   role: Role;
   createdAt: Date;
+  updatedAt: Date;
 };
 
 export type UserResponse = {

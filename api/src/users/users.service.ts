@@ -22,7 +22,6 @@ import {
       const passwordHash = await bcrypt.hash(dto.password, BCRYPT_ROUNDS);
   
       const created = await this.usersRepository.create({
-        id: "u-" + Date.now(),
         email: dto.email,
         passwordHash,
         // role: default USER en Prisma; no hace falta pasarlo
