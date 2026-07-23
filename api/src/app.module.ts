@@ -10,6 +10,7 @@ import { AuthModule } from "./auth/auth.module";
 import { AllExceptionsFilter } from "./common/filters/all-exceptions.filter";
 import { RequestIdMiddleware } from "./common/middleware/request-id.middleware";
 import { NestModule, MiddlewareConsumer } from "@nestjs/common";
+import { PrismaModule } from "./prisma/prisma.module";
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { NestModule, MiddlewareConsumer } from "@nestjs/common";
     ProductsModule,
     UsersModule,
     AuthModule,
+    PrismaModule,
   ],
   controllers: [HealthController],
   providers: [

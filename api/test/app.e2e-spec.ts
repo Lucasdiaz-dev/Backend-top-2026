@@ -53,7 +53,7 @@ describe("Catalog API (e2e)", () => {
       await request(app.getHttpServer())
         .get("/health")
         .expect(200)
-        .expect({ ok: true, stack: "nestjs-ts" });
+        .expect({ ok: true, stack: "nestjs-ts", db: "up" });
     });
   });
 
