@@ -3,9 +3,10 @@ import { ProductsController } from "./products.controller";
 import { ProductsService } from "./products.service";
 import { ProductsRepository } from "./products.repository";
 import { PrismaModule } from "../prisma/prisma.module";
+import { AuthModule } from "../auth/auth.module";
 
 @Module({
-  imports: [PrismaModule],
+  imports: [PrismaModule, AuthModule],
   controllers: [ProductsController],
   providers: [ProductsService, ProductsRepository],
 })
