@@ -4,7 +4,7 @@ Checklist para llevar un CRUD de práctica a un backend presentable.
 
 ## Must-have
 
-- **AuthN/AuthZ** — JWT o sessions + roles/permisos (no solo “hay login”)
+- [x]**AuthN/AuthZ** — JWT o sessions + roles/permisos (no solo “hay login”)
 - **Errores consistentes** — filtro global, códigos claros, sin stack en prod
 - [x] **Config** — `@nestjs/config`, validar env al boot (no `as string` a ciegas)
 - **Migrations en CI** — `migrate deploy`, no solo `migrate dev`
@@ -14,7 +14,7 @@ Checklist para llevar un CRUD de práctica a un backend presentable.
 
 ## Muy recomendable
 
-- **Swagger/OpenAPI** — contratos para frontend/QA
+- [x] **Swagger/OpenAPI** — contratos para frontend/QA
 - **Paginación / filtros / orden** en listados
 - **DTO ≠ dominio** — y repo sin DTOs HTTP
 - **IDs serios** — `cuid` / `uuid` en vez de `Date.now()`
