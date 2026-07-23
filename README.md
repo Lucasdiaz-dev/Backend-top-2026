@@ -37,16 +37,17 @@ La app vive en `api/`. Desde la raíz del repo podés levantar todo sin entrar a
 | Capas | Controller → Service → Repository |
 | Users | Modelo + service (registro vía auth) |
 | Auth JWT | `POST /register`, `POST /login` → `{ accessToken, user }` |
-| Roles | Enum `USER` / `ADMIN` en schema (guards todavía no) |
+| Roles | Enum `USER` / `ADMIN`; mutators de products exigen `ADMIN` |
 | Config / env | Validación al boot (`DATABASE_URL`, `JWT_SECRET`, …) |
 | Health | `GET /health` |
+| Swagger | UI en `GET /docs` |
+| Tests e2e | `npm run test:e2e` (auth + products CRUD/authz) |
 | Migrations | Prisma migrations versionadas |
 
 Pendiente / en camino (detalle en [`api/BACKEND-ROADMAP.md`](api/BACKEND-ROADMAP.md)):
 
-- Guards JWT + roles sobre products
-- Swagger, tests, logging estructurado
-- Health con check de DB, Docker Compose, etc.
+- Logging estructurado, errores globales, health con DB
+- Docker Compose, timestamps/uuid, etc.
 
 ## Setup
 
@@ -145,7 +146,7 @@ Body de creación:
 { "name": "Teclado", "price": 120.5, "stock": 10 }
 ```
 
-> Por ahora el CRUD de products **no** exige JWT. El siguiente paso natural es enganchar `JwtAuthGuard` / `RolesGuard`.
+> Mutators (`POST`/`PATCH`/`DELETE`) exigen JWT de un usuario con rol `ADMIN`. Los `GET` son públicos.
 
 ## Scripts
 
@@ -155,6 +156,7 @@ Body de creación:
 |--------|----------|
 | `npm run dev` | Nest en watch (`api/`) |
 | `npm run check` | `tsc --noEmit` en `api/` |
+| `npm run test:e2e` | E2e Jest + Supertest (`api/`) |
 
 **Dentro de `api/`**
 
@@ -163,6 +165,7 @@ Body de creación:
 | `npm run dev` | `nest start --watch` |
 | `npm run build` | build de producción |
 | `npm run check` | typecheck |
+| `npm run test:e2e` | e2e contra la DB de `.env` |
 
 ## Notas de diseño
 

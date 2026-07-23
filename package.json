@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "npm --prefix api run dev",
     "check": "npm --prefix api run check",
+    "test:e2e": "npm --prefix api run test:e2e",
     "dev:api": "npm --prefix api run dev",
     "check:api": "npm --prefix api run check"
   }

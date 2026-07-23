@@ -4,11 +4,11 @@ Checklist para llevar un CRUD de práctica a un backend presentable.
 
 ## Must-have
 
-- [x]**AuthN/AuthZ** — JWT o sessions + roles/permisos (no solo “hay login”)
+- [x] **AuthN/AuthZ** — JWT o sessions + roles/permisos (no solo “hay login”)
 - **Errores consistentes** — filtro global, códigos claros, sin stack en prod
 - [x] **Config** — `@nestjs/config`, validar env al boot (no `as string` a ciegas)
 - **Migrations en CI** — `migrate deploy`, no solo `migrate dev`
-- **Tests** — unit del service + e2e de los endpoints críticos
+- [x] **Tests** — e2e de endpoints críticos (auth + products CRUD/authz)
 - **Logging** — logger estructurado (request id, user id), no solo `console.log`
 - **Health** — `/health` con check de DB (ya hay health; sumarle Prisma)
 
@@ -32,9 +32,9 @@ Checklist para llevar un CRUD de práctica a un backend presentable.
 ## Orden práctico
 
 1. ~~Config + env validation~~ ✅
-2. Auth + guards en products
-3. Swagger
-4. Tests e2e del CRUD
+2. ~~Auth + guards en products~~ ✅
+3. ~~Swagger~~ ✅
+4. ~~Tests e2e del CRUD~~ ✅
 5. Timestamps + uuid en el schema
 6. Docker compose
 
