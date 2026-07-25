@@ -10,7 +10,7 @@ Checklist para llevar un CRUD de práctica a un backend presentable.
 - **Migrations en CI** — `migrate deploy`, no solo `migrate dev`
 - [x] **Tests** — e2e de endpoints críticos (auth + products CRUD/authz)
 - [x] **Logging** — logger estructurado (request id, user id), no solo `console.log`
-- **Health** — `/health` con check de DB (ya hay health; sumarle Prisma)
+- [x]**Health** — `/health` con check de DB (ya hay health; sumarle Prisma)
 
 ## Muy recomendable
 
