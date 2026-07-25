@@ -16,10 +16,18 @@ async function bootstrap() {
     }),
   );
 
-  const config = app.get(ConfigService);
   
-  const logger = new Logger("Bootstrap");
+  const config = app.get(ConfigService);
 
+  const frontendUrl = config.get<string>("FRONTEND_URL");
+  
+  app.enableCors({
+    origin: frontendUrl,
+    methods: ["GET", "POST", "PATCH", "DELETE"],
+  });
+
+  const logger = new Logger("Bootstrap");
+  
   const port = config.get<number>("PORT") ?? 3002;
 
   const configSwagger = new DocumentBuilder()
