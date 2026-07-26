@@ -1,9 +1,16 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { api } from "../lib/api";
-import { setToken } from "../lib/auth";
+import { api } from "@/app/lib/api";
+import { setToken } from "@/app/lib/auth";
+import { AuthCard } from "@/components/AuthCard";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/utils";
 
 type AuthResponse = {
   accessToken: string;
@@ -37,31 +44,53 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="p-8 max-w-sm">
-      <h1 className="text-2xl font-bold mb-4">Login</h1>
-      <form onSubmit={onSubmit} className="flex flex-col gap-3">
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-          className="border p-2"
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          minLength={8}
-          required
-          className="border p-2"
-        />
-        <button type="submit" disabled={loading} className="border p-2">
+    <AuthCard title="Login" subtitle="Entrá con tu cuenta">
+      <form onSubmit={onSubmit} className="flex flex-col gap-4">
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="email">Email</Label>
+          <Input
+            id="email"
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="password">Password</Label>
+          <Input
+            id="password"
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            minLength={8}
+            required
+          />
+        </div>
+
+        <Button type="submit" disabled={loading} className="w-full">
           {loading ? "..." : "Login"}
-        </button>
+        </Button>
       </form>
-      {error && <p className="mt-3 text-red-600">{error}</p>}
-    </main>
+
+      {error && (
+        <Alert variant="destructive" className="mt-4">
+          <AlertDescription>{error}</AlertDescription>
+        </Alert>
+      )}
+
+      <p className="mt-6 text-center text-sm text-muted-foreground">
+        No account?{" "}
+        <Link
+          href="/register"
+          className={cn(buttonVariants({ variant: "link" }), "h-auto p-0")}
+        >
+          Register
+        </Link>
+      </p>
+    </AuthCard>
   );
 }

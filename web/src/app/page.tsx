@@ -1,9 +1,44 @@
+import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { cn } from "@/lib/utils";
+
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <h1 className="text-4xl font-bold">IS THIS WORKING?? </h1>
-      </main>
-    </div>
+    <main className="flex min-h-full flex-1 items-center justify-center bg-zinc-100 px-4">
+      <Card className="w-full max-w-sm">
+        <CardHeader>
+          <CardTitle className="text-2xl font-semibold tracking-tight">
+            Catalog
+          </CardTitle>
+          <CardDescription>
+            Front Next.js consumiendo el API Nest
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-2">
+          <Link href="/products" className={cn(buttonVariants(), "w-full")}>
+            Products
+          </Link>
+          <Link
+            href="/login"
+            className={cn(buttonVariants({ variant: "outline" }), "w-full")}
+          >
+            Login
+          </Link>
+          <Link
+            href="/register"
+            className={cn(buttonVariants({ variant: "outline" }), "w-full")}
+          >
+            Register
+          </Link>
+        </CardContent>
+      </Card>
+    </main>
   );
 }
